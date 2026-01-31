@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Anni 🌷</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg,#fde6ec,#fff3ee);
+  overflow:hidden;
+  font-family:'Playfair Display', serif;
+  cursor:pointer;
+}
+
+/* Floating name */
+.nameFloat{
+  position:absolute;
+  top:15%;
+  font-size:52px;
+  color:rgba(170,70,100,.18);
+  white-space:nowrap;
+  animation: nameMove 30s linear infinite;
+  z-index:0;
+}
+@keyframes nameMove{
+  from{ left:-40%; }
+  to{ left:120%; }
+}
+
+/* Letter box */
+.letter{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(.95);
+  max-width:500px;
+  padding:40px;
+  background:#fffdfb;
+  box-shadow:0 25px 50px rgba(0,0,0,.12);
+  border-radius:14px;
+  font-size:22px;
+  line-height:1.8;
+  color:#4b3a40;
+  opacity:0;
+  z-index:5;
+}
+.line{
+  opacity:0;
+  display:block;
+  transition:opacity 0.8s ease;
+}
+
+/* Bouquets */
+.bouquet{
+  position:absolute;
+  bottom:50px;
+  width:400px;
+  opacity:0;
+  transition:1.5s ease;
+  z-index:6;
+}
+.bouquet-left{ left:-500px; }
+.bouquet-right{ right:-500px; }
+
+/* Tap text */
+.tap-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:22px;
+  color:#a87086;
+  letter-spacing:2px;
+  z-index:10;
+  animation:breathe 3s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%{ transform:translate(-50%,-50%) scale(1);}
+  50%{ transform:translate(-50%,-50%) scale(1.05);}
+  100%{ transform:translate(-50%,-50%) scale(1);}
+}
+
+/* Tap sparkle */
+.tap-sparkle{
+  position:absolute;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:white;
+  opacity:0.8;
+  animation:pop 0.9s ease-out forwards;
+  z-index:10;
+}
+@keyframes pop{
+  0%{transform:scale(0.6); opacity:1;}
+  100%{transform:scale(1.6); opacity:0;}
+}
+
+/* Floating hearts */
+.heart-bg{
+  position:absolute;
+  width:14px;
+  height:14px;
+  background: rgba(255,120,160,0.5);
+  transform: rotate(45deg);
+  border-radius:2px;
+  z-index:1;
+  animation:floatHeart linear infinite;
+}
+.heart-bg::before,
+.heart-bg::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background: rgba(255,120,160,0.5);
+  border-radius:50%;
+}
+.heart-bg::before { top:-7px; left:0;}
+.heart-bg::after { left:-7px; top:0;}
+@keyframes floatHeart{
+  0% { transform: translateX(-20px) translateY(0) rotate(45deg);}
+  100% { transform: translateX(120vw) translateY(-50px) rotate(45deg);}
+}
+
+/* Background tulips bottom->top */
+.tulip-bg{
+  position:absolute;
+  opacity:0;
+  transform:translateY(50px);
+  animation:floatUp linear infinite, sway 5s ease-in-out infinite, fadein 1s forwards;
+  z-index:1;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0); }
+  100%{ transform:translateY(-120vh); }
+}
+
+/* Tulips sway */
+@keyframes sway{
+  0%,100%{ transform:translateX(0);}
+  50%{ transform:translateX(8px);}
+}
+
+/* fade in */
+@keyframes fadein{
+  to{opacity:0.6; transform:translateY(0);}
+}
+
+/* Falling tulips top->down */
+.tulip-down{
+  position:absolute;
+  opacity:0;
+  transform:translateY(-50px);
+  animation:fallDown linear infinite, sway 5s ease-in-out infinite, fadein 1s forwards;
+  z-index:1;
+}
+@keyframes fallDown{
+  0%{ transform:translateY(-50px); }
+  100%{ transform:translateY(120vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="nameFloat">A N N I</div>
+<div class="tap-text" id="tapText">tap gently 🌷</div>
+
+<div class="letter" id="letter">
+  <span class="line">Dear Anni,</span>
+  <span class="line">Tulips bloom in spring.</span>
+  <span class="line">You said you love only tulips.</span>
+  <span class="line">I couldn’t give you real ones right now,</span>
+  <span class="line">so here are yours.</span>
+</div>
+
+<div class="bouquet bouquet-left" id="bouquetLeft"></div>
+<div class="bouquet bouquet-right" id="bouquetRight"></div>
+
+<script>
+// Tulip creation
+function createTulip(size=45, color1="#d64a6f", color2="#f2a2ba", cream="#fff1e8"){
+  const tulip=document.createElement("div");
+  tulip.style.width=size+"px";
+  tulip.classList.add("tulip-bg");
+  tulip.innerHTML=`
+    <svg viewBox="0 0 200 420" width="${size}" height="${size*2.1}">
+      <path d="M100 40 C30 120,40 240,100 280 C160 240,170 120,100 40Z" fill="${color1}"/>
+      <path d="M100 65 C62 140,72 230,100 265 C128 230,138 140,100 65Z" fill="${color2}"/>
+      <path d="M100 85 C82 145,88 215,100 250 C112 215,118 145,100 85Z" fill="${cream}" opacity=".55"/>
+      <rect x="96" y="280" width="8" height="140" fill="#3f7458"/>
+    </svg>`;
+  return tulip;
+}
+
+// Falling tulips from top
+function createTulipDown(size=40, lane=0){
+  const t=createTulip(size);
+  t.classList.replace("tulip-bg","tulip-down");
+  t.style.left=lane+"vw";
+  t.style.animationDuration=(18+Math.random()*12)+"s";
+  document.body.appendChild(t);
+}
+
+// Bottom tulip field non-overlapping
+function createTulipFieldFull(){
+  const lanes=[];
+  for(let i=2;i<=98;i+=3) lanes.push(i);
+  lanes.forEach(lane=>{
+    for(let i=0;i<8;i++){
+      setTimeout(()=>{
+        const t=createTulip(40);
+        t.style.left=lane+"vw";
+        t.style.bottom="-20px";
+        t.style.animationDuration=(20+Math.random()*15)+"s";
+        document.body.appendChild(t);
+      }, i*120);
+    }
+  });
+}
+
+// Bouquets 10 tulips each
+function addBouquet(container){
+  const colors=[
+    ["#d64a6f","#f2a2ba","#fff1e8"],
+    ["#c84266","#f4b5c8","#fff0e8"],
+    ["#e85c7c","#f9d2d2","#fff3e8"],
+    ["#d35a72","#f6c1cd","#fff3e8"],
+    ["#e2607b","#f9d2db","#fff4ec"],
+    ["#e95a7a","#fcd0dc","#fff4ec"],
+    ["#d95a7b","#fcd1dc","#fff4ec"],
+    ["#e75c7d","#fcd3dd","#fff4ec"],
+    ["#d85a7c","#fcd5de","#fff4ec"],
+    ["#e8607e","#fcd7e0","#fff4ec"]
+  ];
+  for(let i=0;i<10;i++){
+    const t=createTulip(50,...colors[i]);
+    t.style.position="absolute";
+    t.style.bottom="0px";
+    t.style.left=i*35+"px";
+    container.appendChild(t);
+  }
+  container.style.opacity=1;
+}
+
+// Hearts background (~73 hearts)
+for(let i=0;i<73;i++){
+  const h=document.createElement("div");
+  h.classList.add("heart-bg");
+  h.style.top=Math.random()*80+"vh";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=5+Math.random()*15+"s";
+  if(Math.random()<0.5) h.style.animationDirection="reverse";
+  document.body.appendChild(h);
+}
+
+// Letter line reveal
+const lines=document.querySelectorAll(".line");
+let currentLine=0;
+const letter=document.getElementById("letter");
+const tapText=document.getElementById("tapText");
+const bouquetLeft=document.getElementById("bouquetLeft");
+const bouquetRight=document.getElementById("bouquetRight");
+
+tapText.addEventListener("click", e=>{
+  // Tap sparkle
+  const s=document.createElement("div");
+  s.classList.add("tap-sparkle");
+  s.style.left=e.clientX-6+"px";
+  s.style.top=e.clientY-6+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),900);
+
+  // Move tap gently above letter after first tap
+  if(currentLine===0){
+    letter.style.opacity=1;
+    tapText.style.top="30%";
+  }
+
+  if(currentLine<lines.length){
+    lines[currentLine].style.opacity=1;
+    currentLine++;
+  }
+
+  // Last tap: full tulip background, bouquets, falling tulips
+  if(currentLine===lines.length){
+    createTulipFieldFull();
+    addBouquet(bouquetLeft);
+    addBouquet(bouquetRight);
+    bouquetLeft.style.left="5vw";
+    bouquetRight.style.right="5vw";
+
+    // Top falling tulips
+    const lanes=[];
+    for(let i=2;i<=98;i+=4) lanes.push(i);
+    for(let i=0;i<60;i++){
+      const lane=lanes[i%lanes.length];
+      setTimeout(()=>{createTulipDown(35+Math.random()*15,lane)}, i*150);
+    }
+
+    // Add bottom tulips too
+    for(let i=0;i<40;i++){
+      const lane=lanes[i%lanes.length];
+      setTimeout(()=>{
+        const t=createTulip(30+Math.random()*15);
+        t.style.bottom="0px";
+        t.style.left=lane+"vw";
+        t.style.animationDuration=(25+Math.random()*15)+"s";
+        document.body.appendChild(t);
+      }, i*100);
+    }
+  }
+});
+</script>
+</body>
+</html>
